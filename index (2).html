@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خوذة T — لوحة متابعة السلامة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#101010;--p:#1b1b1b;--p2:#252525;--ln:#333333;--ln2:#4a4a4a;--ink:#eeeeee;--ink2:#c4c4c4;--mut:#929292;--amb:#a8a8a8;--ok:#bdbdbd;--warn:#a8a8a8;--bad:#e0e0e0;--r:6px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'IBM Plex Sans Arabic',system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.hz{height:6px;background:repeating-linear-gradient(-45deg,#9a9a9a 0 14px,#202020 14px 28px)}
+.w{max-width:1300px;margin:auto;padding:18px 20px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--ln)}
+.br{display:flex;gap:12px;align-items:center}
+.mk{width:44px;height:44px;border-radius:10px;background:var(--amb);color:#111111;display:grid;place-items:center;font-weight:700;font-size:22px}
+h1{margin:0;font-size:22px;line-height:1.1}h1 small{display:block;font-size:12.5px;color:var(--mut);font-weight:400;margin-top:3px}
+.live{border:1px solid var(--ln2);border-radius:99px;padding:6px 12px;background:var(--p);font-size:12.5px;color:var(--ink2)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.c{background:var(--p);border:1px solid var(--ln);border-radius:var(--r)}
+.k{padding:14px 16px}.k span{color:var(--mut);font-size:12px}.k b{display:block;font-size:30px;font-weight:500;margin-top:4px;direction:ltr;text-align:right}.k i{font-style:normal;font-size:12px;color:var(--ink2)}
+.g{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:14px;align-items:start}
+.h{padding:12px 14px;border-bottom:1px solid var(--ln);font-weight:600;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.h small{color:var(--mut);font-weight:400}
+.col{display:grid;gap:14px}
+.seg{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--ln)}
+.seg button{flex:1;background:none;border:1px solid var(--ln);border-radius:var(--r);padding:5px;font-size:12px;color:var(--ink2)}
+.seg .on{background:var(--p2);color:var(--ink);border-color:var(--ln2)}
+.ws{list-style:none;margin:0;padding:6px;max-height:470px;overflow:auto}
+.wk{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:var(--r);border:1px solid transparent;cursor:pointer}
+.wk:hover{background:#202020}.wk.sel{background:var(--p2);border-color:var(--ln2)}
+.av{width:36px;height:36px;border-radius:8px;background:#202020;border:1px solid var(--ln2);display:grid;place-items:center;font-weight:600;position:relative}
+.av:after{content:"";position:absolute;inset-inline-end:-3px;bottom:-3px;width:11px;height:11px;border-radius:50%;border:2px solid var(--p);background:var(--s)}
+.wn{font-weight:600}.wn small{color:var(--mut);font-weight:400;margin-inline-start:6px;font-family:monospace}
+.ws2{font-size:12px;color:var(--mut)}
+.tm{font-family:monospace;direction:ltr;font-size:13px;color:var(--ink2)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.off{color:var(--mut)}
+.map{width:100%;display:block;padding:10px;direction:ltr}
+.z rect{fill:#303030;stroke:var(--ln2)}.z.r rect{fill:url(#ht);stroke:#777777}
+.z text{fill:var(--mut);font-size:12px;font-family:inherit}
+.pin{cursor:pointer;transition:transform 1.2s linear}
+.pin circle{stroke:#101010;stroke-width:2}
+.pin text{font-size:10px;fill:var(--ink2);font-family:inherit}
+.pin.sel .hl{stroke:var(--amb);stroke-width:1.5;stroke-dasharray:3 3;fill:none}
+.pin.bad .rg{animation:rg 1.4s ease-out infinite;fill:none;stroke:var(--bad)}
+@keyframes rg{from{r:7;opacity:.9}to{r:22;opacity:0}}
+.dt{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+.m{background:#202020;border:1px solid var(--ln);border-radius:var(--r);padding:11px 12px}
+.m span{font-size:12px;color:var(--mut)}.m b{display:block;font-size:20px;font-weight:500;margin-top:2px}
+.dh{padding:14px 14px 0;display:flex;justify-content:space-between;align-items:center}
+.dh b{font-size:19px}
+.chip{font-size:11.5px;padding:2px 10px;border-radius:99px;border:1px solid currentColor}
+.al{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
+.a{display:grid;grid-template-columns:4px 1fr;gap:12px;padding:12px 14px;border-bottom:1px solid var(--ln)}
+.a i{border-radius:2px;background:var(--c)}.a.d{opacity:.5}
+.a b{font-size:13px;color:var(--c)}.a time{float:left;font:11px monospace;color:var(--mut);direction:ltr}
+.a p{margin:2px 0 8px;font-size:12.5px;color:var(--ink2)}
+.b{border:1px solid var(--ln2);background:var(--p);border-radius:var(--r);padding:5px 11px;font-size:12px}
+.b:hover{background:var(--p2)}.b.am{background:var(--amb);color:#111111;border-color:var(--amb);font-weight:600}.b.rd{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:600}
+.dm{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mut)}
+.mo{position:fixed;inset:0;background:#080808d9;display:none;place-items:center;padding:20px;z-index:9}.mo.on{display:grid}
+.mc{width:min(480px,100%);background:var(--p);border:1px solid #666666;border-radius:10px;overflow:hidden}
+.mc .hz{background:repeating-linear-gradient(-45deg,#888888 0 14px,#202020 14px 28px);height:10px}
+.mb{padding:20px 22px}.mb h3{margin:4px 0;font-size:24px}.mb p{color:var(--ink2);margin:0 0 16px}
+.mb div{display:flex;gap:8px;flex-wrap:wrap}
+.ts{position:fixed;bottom:18px;inset-inline-start:18px;background:var(--p2);border:1px solid var(--ln2);padding:9px 14px;border-radius:var(--r);opacity:0;transition:.25s;pointer-events:none}.ts.on{opacity:1}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+@media(max-width:1000px){.g{grid-template-columns:1fr}.kp{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="hz"></div>
+<div class="w">
+<header>
+ <div class="br"><div class="mk">T</div><h1>خوذة T<small>لوحة متابعة السلامة الميدانية</small></h1></div>
+ <div class="live"><span id="cn">وضع تجريبي</span> · <span id="ck" style="font-family:monospace">--:--:--</span></div>
+</header>
+<section class="kp">
+ <div class="c k"><span>خوذات متصلة</span><b id="k1">—</b><i id="k1s">\&nbsp;</i></div>
+ <div class="c k"><span>ملتزمون بالارتداء</span><b id="k2">—</b><i id="k2s">\&nbsp;</i></div>
+ <div class="c k"><span>تنبيهات غير مُعالَجة</span><b id="k3">0</b><i id="k3s">\&nbsp;</i></div>
+ <div class="c k"><span>عمال في منطقة محظورة</span><b id="k4">0</b><i id="k4s">\&nbsp;</i></div>
+</section>
+<main class="g">
+ <section class="c">
+  <div class="h">العمّال والخوذات <small id="wc"></small></div>
+  <div class="seg" id="fl"><button data-f="all" class="on">الكل</button><button data-f="warn">تحذير</button><button data-f="bad">خطر</button></div>
+  <ul class="ws" id="ws"></ul>
+ </section>
+ <div class="col">
+  <section class="c">
+   <div class="h">خريطة الموقع <small>المنطقة المحظورة بالأحمر</small></div>
+   <svg class="map" id="map" viewBox="0 0 600 320" role="img" aria-label="خريطة الموقع">
+    <defs><pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#303030"/><line x1="0" y1="0" x2="0" y2="10" stroke="#777777" stroke-width="4"/></pattern></defs>
+    <g id="zs"></g><g id="ps"></g>
+   </svg>
+  </section>
+  <section class="c"><div class="dh"><b id="dn"></b><span class="chip" id="ds"></span></div><div class="dt" id="dt"></div></section>
+ </div>
+ <section class="c">
+  <div class="h">سجل التنبيهات <button class="b" id="ackAll">معالجة الكل</button></div>
+  <ul class="al" id="al"></ul>
+ </section>
+</main>
+<div class="dm" id="dm"><span>عرض تجريبي (على العامل المحدد):</span>
+ <button class="b" data-e="off">خلع الخوذة</button><button class="b" data-e="heat">ارتفاع حرارة</button><button class="b" data-e="fall">سقوط / صدمة</button><button class="b" data-e="pit">دخول المحظورة</button><button class="b" data-e="reset">إعادة ضبط</button></div>
+</div>
+<div class="mo" id="mo"><div class="mc"><div class="hz"></div><div class="mb"><h3 id="mt"></h3><p id="mx"></p><div><button class="b rd" id="m1">إرسال المساعدة</button><button class="b" id="m2">اتصال بالعامل</button><button class="b" id="m3">تمت المعالجة</button></div></div></div></div>
+<div class="ts" id="ts"></div>
+<script>
+// للربط مع الخوذة الحقيقية: ضع رابطًا يرجع مصفوفة JSON مثل
+// [{"id":1,"name":"أحمد","worn":true,"temp":36.8,"fall":false,"x":120,"y":80}]
+// (x,y إحداثيات على الخريطة 600x320). اتركه فارغًا لوضع العرض التجريبي.
+var DATA_URL='';
+var Z=[{id:'Z1',n:'البوابة',x:20,y:230,w:140,h:70},{id:'Z2',n:'منطقة العمل أ',x:20,y:20,w:200,h:190},{id:'Z3',n:'منطقة العمل ب',x:240,y:20,w:180,h:100},{id:'Z4',n:'منطقة محظورة — الحفرة',x:440,y:20,w:140,h:140,r:1},{id:'Z5',n:'المستودع',x:240,y:140,w:200,h:160}];
+var NAMES=[['أحمد','Z2'],['خالد','Z2'],['محمد','Z3'],['سعد','Z5'],['فهد','Z1'],['ناصر','Z5']];
+var W=[],A=[],seq=0,sel=0,flt='all',mAl=null;
+function $(i){return document.getElementById(i)}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function zid(id){return Z.filter(function(z){return z.id==id})[0]}
+function pt(z){return{x:z.x+16+rnd(0,z.w-32),y:z.y+32+rnd(0,z.h-48)}}
+function zat(x,y){for(var i=0;i<Z.length;i++){var z=Z[i];if(x>z.x&&x<z.x+z.w&&y>z.y&&y<z.y+z.h)return z}return null}
+function pad(n){return(n<10?'0':'')+n}
+function ft(d){return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
+function init(){
+ W=NAMES.map(function(n,i){var p=pt(zid(n[1]));return{id:'T-0'+(i+1),name:n[0],x:p.x,y:p.y,tx:p.x,ty:p.y,t:36.6+rnd(0,.5),tg:36.9,worn:true,fall:0,on:true,heat:0,fl:{}}});
+ A=[];seq=0;sel=0;render()}
+function zn(w){var z=zat(w.x,w.y);return z?z.n:'ممر'}
+function st(w){
+ if(!w.on)return['off','غير متصل','انقطع الاتصال بالخوذة'];
+ var z=zat(w.x,w.y);
+ if(w.fall)return['bad','خطر','رُصد سقوط / ارتطام'];
+ if(z&&z.r)return['bad','خطر','داخل منطقة محظورة'];
+ if(w.t>=38)return['bad','خطر','إجهاد حراري'];
+ if(!w.worn)return['warn','تحذير','الخوذة غير مرتداة'];
+ if(w.t>=37.5)return['warn','تحذير','ارتفاع الحرارة'];
+ return['ok','طبيعي','الوضع طبيعي']}
+var COL={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)',off:'var(--mut)'};
+var DEF={fall:['bad','رصد سقوط',function(w){return'مستشعر الحركة سجّل سقوطًا أو ارتطامًا لدى '+w.name+' في '+zn(w)+'.'}],
+ zone:['bad','دخول منطقة محظورة',function(w){return w.name+' دخل المنطقة المحظورة. تنبيه صوتي واهتزازي أُرسل للخوذة.'}],
+ heat:['warn','إجهاد حراري محتمل',function(w){return'حرارة جسم '+w.name+' '+w.t.toFixed(1)+'°م.'}],
+ nowear:['warn','الخوذة غير مرتداة',function(w){return w.name+' لا يرتدي الخوذة في '+zn(w)+'. تنبيه صوتي واهتزازي أُرسل.'}],
+ disc:['warn','انقطاع الاتصال',function(w){return'فُقد الاتصال بخوذة '+w.name+'.'}]};
+function keys(w){var k=[];if(!w.on){k.push('disc');return k}
+ var z=zat(w.x,w.y);if(w.fall)k.push('fall');if(z&&z.r)k.push('zone');if(w.t>=38)k.push('heat');if(!w.worn)k.push('nowear');return k}
+function raise(w,key){var d=DEF[key];var a={id:++seq,key:key,w:w.id,sev:d[0],title:d[1],text:d[2](w),at:new Date(),ack:false};A.unshift(a);if(A.length>60)A.pop();
+ if(key=='fall'||key=='zone')openM(a)}
+function sync(w){var n=keys(w),i;for(i=0;i<n.length;i++){if(!w.fl[n[i]]){w.fl[n[i]]=1;raise(w,n[i])}}
+ for(var k in w.fl){if(n.indexOf(k)<0)delete w.fl[k]}}
+function tick(){
+ W.forEach(function(w){
+  if(!w.on){if(Math.random()<.03)w.on=true;return}
+  if(w.fall)w.fall--;
+  if(w.heat){w.heat--;if(!w.heat)w.tg=36.9}
+  w.t+=(w.tg-w.t)*.25+rnd(-.04,.05);
+  if(!w.fall){var dx=w.tx-w.x,dy=w.ty-w.y,d=Math.sqrt(dx*dx+dy*dy);
+   if(d<10){var ZS=Z.filter(function(z){return!z.r||Math.random()<.05});var z=ZS[Math.floor(Math.random()*ZS.length)];var p=pt(z);w.tx=p.x;w.ty=p.y}
+   else{w.x+=dx/d*Math.min(d,26);w.y+=dy/d*Math.min(d,26)}}
+  if(w.worn&&Math.random()<.003)w.worn=false;else if(!w.worn&&Math.random()<.12)w.worn=true;
+  if(!w.fall&&Math.random()<.0006){w.fall=7}
+  if(Math.random()<.001)w.on=false});
+ W.forEach(sync);render()}
+function openM(a){if(mAl)return;mAl=a;var w=W.filter(function(x){return x.id==a.w})[0];
+ $('mt').textContent=a.title+' — '+w.name;$('mx').textContent=a.text;$('mo').className='mo on'}
+function closeM(){$('mo').className='mo';mAl=null}
+function toast(t){var e=$('ts');e.textContent=t;e.className='ts on';setTimeout(function(){e.className='ts'},2400)}
+function render(){
+ var c={ok:0,warn:0,bad:0,off:0},worn=0,inz=0,on=0;
+ W.forEach(function(w){var s=st(w);c[s[0]]++;if(w.on){on++;if(w.worn)worn++;var z=zat(w.x,w.y);if(z&&z.r)inz++}});
+ var op=A.filter(function(a){return!a.ack}).length;
+ $('k1').textContent=on+' / '+W.length;$('k1s').textContent=c.off?c.off+' غير متصلة':'كل الخوذات تبث';
+ $('k2').textContent=worn+' / '+on;$('k2s').textContent=worn<on?(on-worn)+' بدون خوذة':'الجميع ملتزم';
+ $('k3').textContent=op;$('k3s').textContent=op?'تحتاج متابعة':'لا شيء معلّق';
+ $('k4').textContent=inz;$('k4s').textContent=inz?'تدخّل فوري':'لا أحد داخلها';
+ $('k3').className=op?'bad':'';$('k4').className=inz?'bad':'';
+ var order={bad:0,warn:1,off:2,ok:3};
+ var L=W.map(function(w,i){return{w:w,i:i,s:st(w)}}).filter(function(o){return flt=='all'||o.s[0]==flt}).sort(function(a,b){return order[a.s[0]]-order[b.s[0]]});
+ $('wc').textContent=L.length+'/'+W.length;
+ $('ws').innerHTML=L.length?L.map(function(o){return'<li class="wk'+(o.i==sel?' sel':'')+'" data-i="'+o.i+'"><div class="av" style="--s:'+COL[o.s[0]]+'">'+o.w.name[0]+'</div><div><div class="wn">'+o.w.name+'<small>'+o.w.id+'</small></div><div class="ws2 '+(o.s[0]=='ok'?'':o.s[0])+'">'+(o.s[0]=='ok'?zn(o.w):o.s[2])+'</div></div><div class="tm">'+(o.w.on?o.w.t.toFixed(1)+'°':'—')+'</div></li>'}).join(''):'<li class="empty">لا يوجد عمّال بهذه الحالة</li>';
+ var ps=$('ps');
+ W.forEach(function(w,i){var g=ps.querySelector('[data-i="'+i+'"]');
+  if(!g){g=document.createElementNS('http\://www.w3.org/2000/svg','g');g.setAttribute('data-i',i);g.innerHTML='<circle class="hl" r="14"/><circle class="rg" r="7"/><circle class="cr" r="7"/><text x="11" y="4"></text>';ps.appendChild(g)}
+  var s=st(w);g.setAttribute('class','pin '+s[0]+(i==sel?' sel':''));g.style.transform='translate('+w.x+'px,'+w.y+'px)';g.querySelector('.cr').setAttribute('fill',COL[s[0]]);g.querySelector('text').textContent=w.name});
+ var w=W[sel],s=st(w);
+ $('dn').textContent=w.name+' · '+w.id;$('ds').textContent=s[1];$('ds').style.color=COL[s[0]];
+ $('dt').innerHTML=
+  '<div class="m"><span>ارتداء الخوذة</span><b class="'+(w.worn?'ok':'warn')+'">'+(w.on?(w.worn?'مرتداة':'غير مرتداة'):'—')+'</b></div>'+
+  '<div class="m"><span>درجة الحرارة</span><b class="'+(w.t>=38?'bad':w.t>=37.5?'warn':'ok')+'">'+(w.on?w.t.toFixed(1)+'°م':'—')+'</b></div>'+
+  '<div class="m"><span>السقوط / الصدمة</span><b class="'+(w.fall?'bad':'ok')+'">'+(w.fall?'تم الرصد':'لا يوجد')+'</b></div>'+
+  '<div class="m"><span>الموقع</span><b class="'+(s[0]=='bad'&&zat(w.x,w.y)&&zat(w.x,w.y).r?'bad':'')+'" style="font-size:15px">'+zn(w)+'</b></div>'+
+  '<div class="m" style="grid-column:1/3"><span>الحالة</span><b class="'+s[0]+'" style="font-size:16px">'+s[2]+'</b></div>';
+ var al=flt2=A;
+ $('al').innerHTML=A.length?A.map(function(a){var wk=W.filter(function(x){return x.id==a.w})[0];return'<li class="a'+(a.ack?' d':'')+'" style="--c:'+(a.sev=='bad'?'var(--bad)':'var(--warn)')+'"><i></i><div><time>'+ft(a.at)+'</time><b>'+a.title+'</b><p>'+a.text+'</p>'+(a.ack?'<small style="color:var(--mut)">عولج</small>':'<button class="b" data-ack="'+a.id+'">معالجة</button>')+' <button class="b" data-sel="'+W.indexOf(wk)+'">عرض '+wk.name+'</button></div></li>'}).join(''):'<li class="empty">لا توجد تنبيهات</li>'}
+(function(){var s='';Z.forEach(function(z){s+='<g class="z'+(z.r?' r':'')+'"><rect x="'+z.x+'" y="'+z.y+'" width="'+z.w+'" height="'+z.h+'" rx="4"/><text x="'+(z.x+z.w-8)+'" y="'+(z.y+18)+'" text-anchor="end">'+z.n+'</text></g>'});$('zs').innerHTML=s})();
+document.addEventListener('click',function(e){var t=e.target;
+ var n=t.closest('[data-i]');if(n&&!t.closest('#map')||t.closest('#map [data-i]')){var el=t.closest('[data-i]');sel=+el.dataset.i;render();return}
+ if(t.dataset.ack){A.forEach(function(a){if(a.id==+t.dataset.ack)a.ack=true});render()}
+ if(t.dataset.sel){sel=+t.dataset.sel;render()}
+ if(t.dataset.f){flt=t.dataset.f;[].forEach.call($('fl').children,function(b){b.className=b.dataset.f==flt?'on':''});render()}
+ if(t.dataset.e){var w=W[sel],k=t.dataset.e;
+  if(k=='reset')return init();
+  if(k=='off'){w.worn=false}if(k=='heat'){w.heat=14;w.tg=38.8}if(k=='fall'){w.fall=7}
+  if(k=='pit'){var p=pt(zid('Z4'));w.tx=w.x=p.x;w.ty=w.y=p.y}
+  sync(w);render()}});
+$('ackAll').onclick=function(){A.forEach(function(a){a.ack=true});toast('تمت معالجة جميع التنبيهات');render()};
+$('m1').onclick=function(){if(mAl)mAl.ack=true;closeM();toast('تم إبلاغ فريق المساعدة وإرسال الموقع');render()};
+$('m2').onclick=function(){toast('جارِ الاتصال بالعامل…')};
+$('m3').onclick=function(){if(mAl){mAl.ack=true;var w=W.filter(function(x){return x.id==mAl.w})[0];w.fall=0}closeM();render()};
+setInterval(function(){$('ck').textContent=ft(new Date())},1000);
+init();
+if(DATA_URL){
+ $('dm').style.display='none';$('cn').textContent='جارِ الاتصال…';
+ setInterval(function(){fetch(DATA_URL).then(function(r){return r.json()}).then(function(arr){
+  $('cn').textContent='متصل';
+  arr.forEach(function(d,i){var w=W[i];if(!w){w={id:'T-0'+(i+1),x:0,y:0,tx:0,ty:0,fl:{},heat:0,fall:0,tg:36.9};W.push(w)}
+   w.name=d.name||w.name||('عامل '+(i+1));w.worn=!!d.worn;w.t=+d.temp;w.fall=d.fall?1:0;w.on=true;if(d.x!=null){w.x=d.x;w.y=d.y}});
+  W.forEach(sync);render()}).catch(function(){$('cn').textContent='غير متصل';W.forEach(function(w){w.on=false;sync(w)});render()})},2000)
+}else{setInterval(tick,1500)}
+</script>
+</body>
+</html>
