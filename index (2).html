@@ -1,222 +1,130 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>خوذة T — لوحة متابعة السلامة</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SafeHelmet IoT | لوحة متابعة السلامة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#101010;--p:#1b1b1b;--p2:#252525;--ln:#333333;--ln2:#4a4a4a;--ink:#eeeeee;--ink2:#c4c4c4;--mut:#929292;--amb:#a8a8a8;--ok:#bdbdbd;--warn:#a8a8a8;--bad:#e0e0e0;--r:6px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'IBM Plex Sans Arabic',system-ui,sans-serif}
-button{font:inherit;color:inherit;cursor:pointer}
-.hz{height:6px;background:repeating-linear-gradient(-45deg,#9a9a9a 0 14px,#202020 14px 28px)}
-.w{max-width:1300px;margin:auto;padding:18px 20px 40px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--ln)}
-.br{display:flex;gap:12px;align-items:center}
-.mk{width:44px;height:44px;border-radius:10px;background:var(--amb);color:#111111;display:grid;place-items:center;font-weight:700;font-size:22px}
-h1{margin:0;font-size:22px;line-height:1.1}h1 small{display:block;font-size:12.5px;color:var(--mut);font-weight:400;margin-top:3px}
-.live{border:1px solid var(--ln2);border-radius:99px;padding:6px 12px;background:var(--p);font-size:12.5px;color:var(--ink2)}
-.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
-.c{background:var(--p);border:1px solid var(--ln);border-radius:var(--r)}
-.k{padding:14px 16px}.k span{color:var(--mut);font-size:12px}.k b{display:block;font-size:30px;font-weight:500;margin-top:4px;direction:ltr;text-align:right}.k i{font-style:normal;font-size:12px;color:var(--ink2)}
-.g{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:14px;align-items:start}
-.h{padding:12px 14px;border-bottom:1px solid var(--ln);font-weight:600;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.h small{color:var(--mut);font-weight:400}
-.col{display:grid;gap:14px}
-.seg{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--ln)}
-.seg button{flex:1;background:none;border:1px solid var(--ln);border-radius:var(--r);padding:5px;font-size:12px;color:var(--ink2)}
-.seg .on{background:var(--p2);color:var(--ink);border-color:var(--ln2)}
-.ws{list-style:none;margin:0;padding:6px;max-height:470px;overflow:auto}
-.wk{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:var(--r);border:1px solid transparent;cursor:pointer}
-.wk:hover{background:#202020}.wk.sel{background:var(--p2);border-color:var(--ln2)}
-.av{width:36px;height:36px;border-radius:8px;background:#202020;border:1px solid var(--ln2);display:grid;place-items:center;font-weight:600;position:relative}
-.av:after{content:"";position:absolute;inset-inline-end:-3px;bottom:-3px;width:11px;height:11px;border-radius:50%;border:2px solid var(--p);background:var(--s)}
-.wn{font-weight:600}.wn small{color:var(--mut);font-weight:400;margin-inline-start:6px;font-family:monospace}
-.ws2{font-size:12px;color:var(--mut)}
-.tm{font-family:monospace;direction:ltr;font-size:13px;color:var(--ink2)}
-.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.off{color:var(--mut)}
-.map{width:100%;display:block;padding:10px;direction:ltr}
-.z rect{fill:#303030;stroke:var(--ln2)}.z.r rect{fill:url(#ht);stroke:#777777}
-.z text{fill:var(--mut);font-size:12px;font-family:inherit}
-.pin{cursor:pointer;transition:transform 1.2s linear}
-.pin circle{stroke:#101010;stroke-width:2}
-.pin text{font-size:10px;fill:var(--ink2);font-family:inherit}
-.pin.sel .hl{stroke:var(--amb);stroke-width:1.5;stroke-dasharray:3 3;fill:none}
-.pin.bad .rg{animation:rg 1.4s ease-out infinite;fill:none;stroke:var(--bad)}
-@keyframes rg{from{r:7;opacity:.9}to{r:22;opacity:0}}
-.dt{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
-.m{background:#202020;border:1px solid var(--ln);border-radius:var(--r);padding:11px 12px}
-.m span{font-size:12px;color:var(--mut)}.m b{display:block;font-size:20px;font-weight:500;margin-top:2px}
-.dh{padding:14px 14px 0;display:flex;justify-content:space-between;align-items:center}
-.dh b{font-size:19px}
-.chip{font-size:11.5px;padding:2px 10px;border-radius:99px;border:1px solid currentColor}
-.al{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
-.a{display:grid;grid-template-columns:4px 1fr;gap:12px;padding:12px 14px;border-bottom:1px solid var(--ln)}
-.a i{border-radius:2px;background:var(--c)}.a.d{opacity:.5}
-.a b{font-size:13px;color:var(--c)}.a time{float:left;font:11px monospace;color:var(--mut);direction:ltr}
-.a p{margin:2px 0 8px;font-size:12.5px;color:var(--ink2)}
-.b{border:1px solid var(--ln2);background:var(--p);border-radius:var(--r);padding:5px 11px;font-size:12px}
-.b:hover{background:var(--p2)}.b.am{background:var(--amb);color:#111111;border-color:var(--amb);font-weight:600}.b.rd{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:600}
-.dm{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mut)}
-.mo{position:fixed;inset:0;background:#080808d9;display:none;place-items:center;padding:20px;z-index:9}.mo.on{display:grid}
-.mc{width:min(480px,100%);background:var(--p);border:1px solid #666666;border-radius:10px;overflow:hidden}
-.mc .hz{background:repeating-linear-gradient(-45deg,#888888 0 14px,#202020 14px 28px);height:10px}
-.mb{padding:20px 22px}.mb h3{margin:4px 0;font-size:24px}.mb p{color:var(--ink2);margin:0 0 16px}
-.mb div{display:flex;gap:8px;flex-wrap:wrap}
-.ts{position:fixed;bottom:18px;inset-inline-start:18px;background:var(--p2);border:1px solid var(--ln2);padding:9px 14px;border-radius:var(--r);opacity:0;transition:.25s;pointer-events:none}.ts.on{opacity:1}
-.empty{padding:28px;text-align:center;color:var(--mut)}
-@media(max-width:1000px){.g{grid-template-columns:1fr}.kp{grid-template-columns:1fr 1fr}}
+:root{--bg:#101214;--panel:#191d20;--panel2:#202529;--line:#30383d;--ink:#eef1ed;--muted:#9aa5a8;--amber:#e8b23a;--green:#83b58a;--red:#e36b5d;--blue:#83b9d0;--radius:13px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#30302a 0,transparent 48%),var(--bg);color:var(--ink);font:14px/1.6 "IBM Plex Sans Arabic",sans-serif}
+.topline{height:5px;background:repeating-linear-gradient(135deg,var(--amber) 0 12px,#28251e 12px 24px)}
+.wrap{max-width:1500px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 0 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:12px;background:var(--amber);color:#181818;display:grid;place-items:center;font-size:25px;font-weight:700}
+h1{font-size:23px;margin:0}header p{margin:2px 0;color:var(--muted);font-size:12px}.headright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill,.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:9px;font:inherit;font-size:12px}
+.pill{display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}button{cursor:pointer}.btn:hover{border-color:var(--amber)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px}.kpi label{color:var(--muted);font-size:12px}.kpi strong{display:block;font:600 29px "IBM Plex Mono",monospace;margin-top:5px}.kpi small{color:var(--muted);font:12px "IBM Plex Sans Arabic"}
+.layout{display:grid;grid-template-columns:310px minmax(400px,1fr) 330px;gap:14px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.ph{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.ph h2{font-size:14px;margin:0}.muted{color:var(--muted);font-size:11px}
+.tools{padding:10px;display:flex;gap:7px;flex-wrap:wrap}input{min-width:0;flex:1;background:#111619;border:1px solid var(--line);border-radius:8px;padding:9px;color:var(--ink);font:inherit}
+.filters{display:flex;gap:5px}.filters button{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:6px 9px;color:var(--muted);font:inherit;font-size:11px}.filters button.active{color:var(--amber);border-color:var(--amber)}
+.workers{list-style:none;margin:0;padding:7px;max-height:660px;overflow:auto}.worker{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid transparent;border-radius:9px;cursor:pointer}.worker:hover,.worker.selected{background:var(--panel2);border-color:var(--line)}
+.avatar{width:37px;height:37px;flex:none;border-radius:10px;background:#2a3033;display:grid;place-items:center;font-weight:700}.winfo{flex:1;min-width:0}.wname{font-weight:600}.wsub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{font-size:10px;padding:3px 7px;border-radius:30px;background:#29352d;color:var(--green);white-space:nowrap}.status.warn{background:#3a3324;color:var(--amber)}.status.danger{background:#402825;color:var(--red)}
+.mapbox{padding:12px}.map{width:100%;display:block;background:#121719;border:1px solid var(--line);border-radius:10px}
+.zone rect{fill:#252d30;stroke:#3b474b;stroke-width:1.5}.zone text{fill:#aeb9b8;font-size:12px;font-family:"IBM Plex Sans Arabic"}.zone.restricted rect{fill:#4b3027;stroke:var(--red);stroke-dasharray:6 4}.zone.restricted text{fill:#ffb3a9}
+.pin{cursor:pointer}.pin circle{stroke:#111;stroke-width:2}.pin text{font:10px "IBM Plex Mono";fill:#fff;pointer-events:none}.pin.selected circle{stroke:var(--amber);stroke-width:4}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:0 14px 13px;color:var(--muted);font-size:11px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px}
+.details{padding:15px}.dtop{display:flex;justify-content:space-between;align-items:start;gap:8px}.dtop h3{margin:0;font-size:18px}.dtop p{margin:3px 0;color:var(--muted);font-size:12px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.metric{background:#121719;border:1px solid var(--line);border-radius:10px;padding:11px}.metric label{color:var(--muted);font-size:11px}.metric strong{display:block;font:600 21px "IBM Plex Mono";margin-top:4px}.metric strong small{font:11px "IBM Plex Sans Arabic";color:var(--muted)}
+.statebox{margin-top:12px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#121719}.state-row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #293034}.state-row:last-child{border:0}.state-row span:first-child{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1915;font-weight:700}
+.alerts{list-style:none;padding:0;margin:0;max-height:280px;overflow:auto}.alert{padding:11px 14px;border-bottom:1px solid var(--line)}.alert strong{display:block;font-size:12px}.alert p{margin:3px 0;color:var(--muted);font-size:11px}.alert time{font:10px "IBM Plex Mono";color:var(--muted)}
+.note{margin-top:14px;padding:11px 13px;border:1px dashed #6b5830;border-radius:10px;color:#d8c89e;font-size:11px}
+footer{margin-top:18px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:1100px){.layout{grid-template-columns:280px 1fr}.rightcol{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.rightcol .panel{height:100%}}
+@media(max-width:720px){.wrap{padding:13px}.kpis{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.rightcol{grid-column:auto;display:flex;flex-direction:column}.workers{max-height:330px}}
 </style>
 </head>
-<body>
-<div class="hz"></div>
-<div class="w">
+<body><div class="topline"></div><div class="wrap">
 <header>
- <div class="br"><div class="mk">T</div><h1>خوذة T<small>لوحة متابعة السلامة الميدانية</small></h1></div>
- <div class="live"><span id="cn">وضع تجريبي</span> · <span id="ck" style="font-family:monospace">--:--:--</span></div>
+ <div class="brand"><div class="logo">⌂</div><div><h1>SafeHelmet <span style="color:var(--amber)">IoT</span></h1><p>لوحة متابعة السلامة الميدانية</p></div></div>
+ <div class="headright"><div class="pill"><i class="dot"></i><span id="connection">نموذج عرض تجريبي</span></div><div class="pill" id="clock">--:--:--</div><button class="btn" id="pause">إيقاف التحديث</button></div>
 </header>
-<section class="kp">
- <div class="c k"><span>خوذات متصلة</span><b id="k1">—</b><i id="k1s">\&nbsp;</i></div>
- <div class="c k"><span>ملتزمون بالارتداء</span><b id="k2">—</b><i id="k2s">\&nbsp;</i></div>
- <div class="c k"><span>تنبيهات غير مُعالَجة</span><b id="k3">0</b><i id="k3s">\&nbsp;</i></div>
- <div class="c k"><span>عمال في منطقة محظورة</span><b id="k4">0</b><i id="k4s">\&nbsp;</i></div>
+<section class="kpis">
+ <div class="kpi"><label>إجمالي العمال</label><strong id="total">12</strong><small>ضمن نطاق الموقع</small></div>
+ <div class="kpi"><label>خوذات مرتداة</label><strong id="helmetCount">11</strong><small>حسب مستشعر ارتداء الخوذة</small></div>
+ <div class="kpi"><label>عمال داخل منطقة محظورة</label><strong id="restrictedCount">1</strong><small>تنبيه موقع جغرافي</small></div>
+ <div class="kpi"><label>تنبيهات تحتاج متابعة</label><strong id="alertCount">2</strong><small>سقوط أو حرارة أو منطقة محظورة</small></div>
 </section>
-<main class="g">
- <section class="c">
-  <div class="h">العمّال والخوذات <small id="wc"></small></div>
-  <div class="seg" id="fl"><button data-f="all" class="on">الكل</button><button data-f="warn">تحذير</button><button data-f="bad">خطر</button></div>
-  <ul class="ws" id="ws"></ul>
+<main class="layout">
+ <section class="panel">
+  <div class="ph"><h2>العمال والخوذات</h2><span class="muted" id="workerCount">12 عامل</span></div>
+  <div class="tools"><input id="search" placeholder="ابحث عن عامل أو رقم خوذة"><div class="filters"><button class="active" data-filter="all">الكل</button><button data-filter="alert">تنبيه</button></div></div>
+  <ul class="workers" id="workers"></ul>
  </section>
- <div class="col">
-  <section class="c">
-   <div class="h">خريطة الموقع <small>المنطقة المحظورة بالأحمر</small></div>
-   <svg class="map" id="map" viewBox="0 0 600 320" role="img" aria-label="خريطة الموقع">
-    <defs><pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#303030"/><line x1="0" y1="0" x2="0" y2="10" stroke="#777777" stroke-width="4"/></pattern></defs>
-    <g id="zs"></g><g id="ps"></g>
+ <section class="panel">
+  <div class="ph"><h2>خريطة مواقع العمال</h2><span class="muted">تحديد الموقع + النطاقات</span></div>
+  <div class="mapbox">
+   <svg class="map" viewBox="0 0 720 410" role="img" aria-label="مخطط توضيحي لمواقع العمال والمناطق المحظورة">
+    <g id="zones">
+     <g class="zone"><rect x="18" y="20" width="210" height="160" rx="8"/><text x="210" y="45" text-anchor="end">منطقة العمل A</text></g>
+     <g class="zone"><rect x="245" y="20" width="220" height="160" rx="8"/><text x="450" y="45" text-anchor="end">منطقة العمل B</text></g>
+     <g class="zone restricted"><rect x="485" y="20" width="215" height="160" rx="8"/><text x="685" y="45" text-anchor="end">منطقة محظورة</text></g>
+     <g class="zone"><rect x="18" y="195" width="300" height="190" rx="8"/><text x="300" y="220" text-anchor="end">منطقة المعدات</text></g>
+     <g class="zone"><rect x="335" y="195" width="365" height="190" rx="8"/><text x="682" y="220" text-anchor="end">المستودع والاستراحة</text></g>
+    </g><g id="pins"></g>
    </svg>
-  </section>
-  <section class="c"><div class="dh"><b id="dn"></b><span class="chip" id="ds"></span></div><div class="dt" id="dt"></div></section>
- </div>
- <section class="c">
-  <div class="h">سجل التنبيهات <button class="b" id="ackAll">معالجة الكل</button></div>
-  <ul class="al" id="al"></ul>
+  </div>
+  <div class="legend"><span><i style="background:var(--green)"></i>طبيعي</span><span><i style="background:var(--amber)"></i>تحذير</span><span><i style="background:var(--red)"></i>داخل منطقة محظورة / خطر</span></div>
+  <div class="ph"><h2>تفاصيل العامل المحدد</h2><span class="muted" id="helmetId">SH-001</span></div><div class="details" id="details"></div>
  </section>
+ <div class="rightcol">
+  <section class="panel"><div class="ph"><h2>سجل التنبيهات</h2><span class="muted">الأحدث أولًا</span></div><ul class="alerts" id="alerts"></ul></section>
+  <section class="panel"><div class="ph"><h2>حالة الخوذة</h2></div><div class="details"><div class="statebox" id="systemState"></div><div class="note">الخريطة الحالية نموذج توضيحي. عند ربط وحدة تحديد الموقع، ستُستبدل الإحداثيات التجريبية بمواقع العمال الفعلية، وتُحدَّد المنطقة المحظورة برمجيًا.</div></div></section>
+ </div>
 </main>
-<div class="dm" id="dm"><span>عرض تجريبي (على العامل المحدد):</span>
- <button class="b" data-e="off">خلع الخوذة</button><button class="b" data-e="heat">ارتفاع حرارة</button><button class="b" data-e="fall">سقوط / صدمة</button><button class="b" data-e="pit">دخول المحظورة</button><button class="b" data-e="reset">إعادة ضبط</button></div>
+<footer><span>SafeHelmet IoT · نظام متابعة السلامة</span><span>بيانات تجريبية للواجهة — لا تمثل قراءات حساسات فعلية بعد</span></footer>
 </div>
-<div class="mo" id="mo"><div class="mc"><div class="hz"></div><div class="mb"><h3 id="mt"></h3><p id="mx"></p><div><button class="b rd" id="m1">إرسال المساعدة</button><button class="b" id="m2">اتصال بالعامل</button><button class="b" id="m3">تمت المعالجة</button></div></div></div></div>
-<div class="ts" id="ts"></div>
 <script>
-// للربط مع الخوذة الحقيقية: ضع رابطًا يرجع مصفوفة JSON مثل
-// [{"id":1,"name":"أحمد","worn":true,"temp":36.8,"fall":false,"x":120,"y":80}]
-// (x,y إحداثيات على الخريطة 600x320). اتركه فارغًا لوضع العرض التجريبي.
-var DATA_URL='';
-var Z=[{id:'Z1',n:'البوابة',x:20,y:230,w:140,h:70},{id:'Z2',n:'منطقة العمل أ',x:20,y:20,w:200,h:190},{id:'Z3',n:'منطقة العمل ب',x:240,y:20,w:180,h:100},{id:'Z4',n:'منطقة محظورة — الحفرة',x:440,y:20,w:140,h:140,r:1},{id:'Z5',n:'المستودع',x:240,y:140,w:200,h:160}];
-var NAMES=[['أحمد','Z2'],['خالد','Z2'],['محمد','Z3'],['سعد','Z5'],['فهد','Z1'],['ناصر','Z5']];
-var W=[],A=[],seq=0,sel=0,flt='all',mAl=null;
-function $(i){return document.getElementById(i)}
-function rnd(a,b){return a+Math.random()*(b-a)}
-function zid(id){return Z.filter(function(z){return z.id==id})[0]}
-function pt(z){return{x:z.x+16+rnd(0,z.w-32),y:z.y+32+rnd(0,z.h-48)}}
-function zat(x,y){for(var i=0;i<Z.length;i++){var z=Z[i];if(x>z.x&&x<z.x+z.w&&y>z.y&&y<z.y+z.h)return z}return null}
-function pad(n){return(n<10?'0':'')+n}
-function ft(d){return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
-function init(){
- W=NAMES.map(function(n,i){var p=pt(zid(n[1]));return{id:'T-0'+(i+1),name:n[0],x:p.x,y:p.y,tx:p.x,ty:p.y,t:36.6+rnd(0,.5),tg:36.9,worn:true,fall:0,on:true,heat:0,fl:{}}});
- A=[];seq=0;sel=0;render()}
-function zn(w){var z=zat(w.x,w.y);return z?z.n:'ممر'}
-function st(w){
- if(!w.on)return['off','غير متصل','انقطع الاتصال بالخوذة'];
- var z=zat(w.x,w.y);
- if(w.fall)return['bad','خطر','رُصد سقوط / ارتطام'];
- if(z&&z.r)return['bad','خطر','داخل منطقة محظورة'];
- if(w.t>=38)return['bad','خطر','إجهاد حراري'];
- if(!w.worn)return['warn','تحذير','الخوذة غير مرتداة'];
- if(w.t>=37.5)return['warn','تحذير','ارتفاع الحرارة'];
- return['ok','طبيعي','الوضع طبيعي']}
-var COL={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)',off:'var(--mut)'};
-var DEF={fall:['bad','رصد سقوط',function(w){return'مستشعر الحركة سجّل سقوطًا أو ارتطامًا لدى '+w.name+' في '+zn(w)+'.'}],
- zone:['bad','دخول منطقة محظورة',function(w){return w.name+' دخل المنطقة المحظورة. تنبيه صوتي واهتزازي أُرسل للخوذة.'}],
- heat:['warn','إجهاد حراري محتمل',function(w){return'حرارة جسم '+w.name+' '+w.t.toFixed(1)+'°م.'}],
- nowear:['warn','الخوذة غير مرتداة',function(w){return w.name+' لا يرتدي الخوذة في '+zn(w)+'. تنبيه صوتي واهتزازي أُرسل.'}],
- disc:['warn','انقطاع الاتصال',function(w){return'فُقد الاتصال بخوذة '+w.name+'.'}]};
-function keys(w){var k=[];if(!w.on){k.push('disc');return k}
- var z=zat(w.x,w.y);if(w.fall)k.push('fall');if(z&&z.r)k.push('zone');if(w.t>=38)k.push('heat');if(!w.worn)k.push('nowear');return k}
-function raise(w,key){var d=DEF[key];var a={id:++seq,key:key,w:w.id,sev:d[0],title:d[1],text:d[2](w),at:new Date(),ack:false};A.unshift(a);if(A.length>60)A.pop();
- if(key=='fall'||key=='zone')openM(a)}
-function sync(w){var n=keys(w),i;for(i=0;i<n.length;i++){if(!w.fl[n[i]]){w.fl[n[i]]=1;raise(w,n[i])}}
- for(var k in w.fl){if(n.indexOf(k)<0)delete w.fl[k]}}
-function tick(){
- W.forEach(function(w){
-  if(!w.on){if(Math.random()<.03)w.on=true;return}
-  if(w.fall)w.fall--;
-  if(w.heat){w.heat--;if(!w.heat)w.tg=36.9}
-  w.t+=(w.tg-w.t)*.25+rnd(-.04,.05);
-  if(!w.fall){var dx=w.tx-w.x,dy=w.ty-w.y,d=Math.sqrt(dx*dx+dy*dy);
-   if(d<10){var ZS=Z.filter(function(z){return!z.r||Math.random()<.05});var z=ZS[Math.floor(Math.random()*ZS.length)];var p=pt(z);w.tx=p.x;w.ty=p.y}
-   else{w.x+=dx/d*Math.min(d,26);w.y+=dy/d*Math.min(d,26)}}
-  if(w.worn&&Math.random()<.003)w.worn=false;else if(!w.worn&&Math.random()<.12)w.worn=true;
-  if(!w.fall&&Math.random()<.0006){w.fall=7}
-  if(Math.random()<.001)w.on=false});
- W.forEach(sync);render()}
-function openM(a){if(mAl)return;mAl=a;var w=W.filter(function(x){return x.id==a.w})[0];
- $('mt').textContent=a.title+' — '+w.name;$('mx').textContent=a.text;$('mo').className='mo on'}
-function closeM(){$('mo').className='mo';mAl=null}
-function toast(t){var e=$('ts');e.textContent=t;e.className='ts on';setTimeout(function(){e.className='ts'},2400)}
+const workers=[
+ {id:"SH-001",name:"سلمان العتيبي",role:"مشغّل رافعة",zone:"A",x:110,y:105,temp:37.1,helmet:true,moving:true,event:""},
+ {id:"SH-002",name:"ريم القحطاني",role:"مهندسة سلامة",zone:"B",x:350,y:110,temp:36.9,helmet:true,moving:true,event:""},
+ {id:"SH-003",name:"فهد الدوسري",role:"فنّي كهرباء",zone:"R",x:590,y:105,temp:38.5,helmet:true,moving:false,event:""},
+ {id:"SH-004",name:"ماجد الزهراني",role:"عامل سقالات",zone:"B",x:420,y:145,temp:37.3,helmet:true,moving:true,event:""},
+ {id:"SH-005",name:"عبدالله الحربي",role:"مشرف وردية",zone:"E",x:540,y:285,temp:37.0,helmet:true,moving:true,event:""},
+ {id:"SH-006",name:"تركي المطيري",role:"عامل خرسانة",zone:"D",x:180,y:300,temp:37.4,helmet:true,moving:true,event:""},
+ {id:"SH-007",name:"نورة الشمري",role:"مراقبة جودة",zone:"E",x:620,y:330,temp:36.8,helmet:true,moving:true,event:""},
+ {id:"SH-008",name:"خالد الغامدي",role:"عامل سقالات",zone:"A",x:70,y:145,temp:37.2,helmet:true,moving:false,event:""},
+ {id:"SH-009",name:"يوسف البلوي",role:"سائق معدّات",zone:"D",x:260,y:350,temp:37.1,helmet:true,moving:true,event:""},
+ {id:"SH-010",name:"بدر السبيعي",role:"عامل خرسانة",zone:"B",x:280,y:75,temp:37.6,helmet:false,moving:true,event:""},
+ {id:"SH-011",name:"مشعل العنزي",role:"فنّي لحام",zone:"D",x:100,y:250,temp:37.3,helmet:true,moving:true,event:""},
+ {id:"SH-012",name:"حمد الشهري",role:"عامل مستودع",zone:"E",x:460,y:340,temp:37.0,helmet:true,moving:true,event:""}
+];
+let selected="SH-001",filter="all",paused=false,alerts=[
+ {id:1,wid:"SH-003",type:"zone",title:"دخول منطقة محظورة",text:"فهد الدوسري داخل المنطقة المحظورة."},
+ {id:2,wid:"SH-010",type:"helmet",title:"الخوذة غير مرتداة",text:"مستشعر الارتداء لا يرصد ارتداء الخوذة."}
+];
+const $=s=>document.querySelector(s), zoneName={A:"منطقة العمل A",B:"منطقة العمل B",R:"منطقة محظورة",D:"منطقة المعدات",E:"المستودع والاستراحة"};
+const isAlert=w=>w.zone==="R"||!w.helmet||w.event==="fall"||w.temp>=38.3;
+function status(w){return w.zone==="R"||w.event==="fall"?"danger":(!w.helmet||w.temp>=38.3)?"warn":"ok"}
 function render(){
- var c={ok:0,warn:0,bad:0,off:0},worn=0,inz=0,on=0;
- W.forEach(function(w){var s=st(w);c[s[0]]++;if(w.on){on++;if(w.worn)worn++;var z=zat(w.x,w.y);if(z&&z.r)inz++}});
- var op=A.filter(function(a){return!a.ack}).length;
- $('k1').textContent=on+' / '+W.length;$('k1s').textContent=c.off?c.off+' غير متصلة':'كل الخوذات تبث';
- $('k2').textContent=worn+' / '+on;$('k2s').textContent=worn<on?(on-worn)+' بدون خوذة':'الجميع ملتزم';
- $('k3').textContent=op;$('k3s').textContent=op?'تحتاج متابعة':'لا شيء معلّق';
- $('k4').textContent=inz;$('k4s').textContent=inz?'تدخّل فوري':'لا أحد داخلها';
- $('k3').className=op?'bad':'';$('k4').className=inz?'bad':'';
- var order={bad:0,warn:1,off:2,ok:3};
- var L=W.map(function(w,i){return{w:w,i:i,s:st(w)}}).filter(function(o){return flt=='all'||o.s[0]==flt}).sort(function(a,b){return order[a.s[0]]-order[b.s[0]]});
- $('wc').textContent=L.length+'/'+W.length;
- $('ws').innerHTML=L.length?L.map(function(o){return'<li class="wk'+(o.i==sel?' sel':'')+'" data-i="'+o.i+'"><div class="av" style="--s:'+COL[o.s[0]]+'">'+o.w.name[0]+'</div><div><div class="wn">'+o.w.name+'<small>'+o.w.id+'</small></div><div class="ws2 '+(o.s[0]=='ok'?'':o.s[0])+'">'+(o.s[0]=='ok'?zn(o.w):o.s[2])+'</div></div><div class="tm">'+(o.w.on?o.w.t.toFixed(1)+'°':'—')+'</div></li>'}).join(''):'<li class="empty">لا يوجد عمّال بهذه الحالة</li>';
- var ps=$('ps');
- W.forEach(function(w,i){var g=ps.querySelector('[data-i="'+i+'"]');
-  if(!g){g=document.createElementNS('http\://www.w3.org/2000/svg','g');g.setAttribute('data-i',i);g.innerHTML='<circle class="hl" r="14"/><circle class="rg" r="7"/><circle class="cr" r="7"/><text x="11" y="4"></text>';ps.appendChild(g)}
-  var s=st(w);g.setAttribute('class','pin '+s[0]+(i==sel?' sel':''));g.style.transform='translate('+w.x+'px,'+w.y+'px)';g.querySelector('.cr').setAttribute('fill',COL[s[0]]);g.querySelector('text').textContent=w.name});
- var w=W[sel],s=st(w);
- $('dn').textContent=w.name+' · '+w.id;$('ds').textContent=s[1];$('ds').style.color=COL[s[0]];
- $('dt').innerHTML=
-  '<div class="m"><span>ارتداء الخوذة</span><b class="'+(w.worn?'ok':'warn')+'">'+(w.on?(w.worn?'مرتداة':'غير مرتداة'):'—')+'</b></div>'+
-  '<div class="m"><span>درجة الحرارة</span><b class="'+(w.t>=38?'bad':w.t>=37.5?'warn':'ok')+'">'+(w.on?w.t.toFixed(1)+'°م':'—')+'</b></div>'+
-  '<div class="m"><span>السقوط / الصدمة</span><b class="'+(w.fall?'bad':'ok')+'">'+(w.fall?'تم الرصد':'لا يوجد')+'</b></div>'+
-  '<div class="m"><span>الموقع</span><b class="'+(s[0]=='bad'&&zat(w.x,w.y)&&zat(w.x,w.y).r?'bad':'')+'" style="font-size:15px">'+zn(w)+'</b></div>'+
-  '<div class="m" style="grid-column:1/3"><span>الحالة</span><b class="'+s[0]+'" style="font-size:16px">'+s[2]+'</b></div>';
- var al=flt2=A;
- $('al').innerHTML=A.length?A.map(function(a){var wk=W.filter(function(x){return x.id==a.w})[0];return'<li class="a'+(a.ack?' d':'')+'" style="--c:'+(a.sev=='bad'?'var(--bad)':'var(--warn)')+'"><i></i><div><time>'+ft(a.at)+'</time><b>'+a.title+'</b><p>'+a.text+'</p>'+(a.ack?'<small style="color:var(--mut)">عولج</small>':'<button class="b" data-ack="'+a.id+'">معالجة</button>')+' <button class="b" data-sel="'+W.indexOf(wk)+'">عرض '+wk.name+'</button></div></li>'}).join(''):'<li class="empty">لا توجد تنبيهات</li>'}
-(function(){var s='';Z.forEach(function(z){s+='<g class="z'+(z.r?' r':'')+'"><rect x="'+z.x+'" y="'+z.y+'" width="'+z.w+'" height="'+z.h+'" rx="4"/><text x="'+(z.x+z.w-8)+'" y="'+(z.y+18)+'" text-anchor="end">'+z.n+'</text></g>'});$('zs').innerHTML=s})();
-document.addEventListener('click',function(e){var t=e.target;
- var n=t.closest('[data-i]');if(n&&!t.closest('#map')||t.closest('#map [data-i]')){var el=t.closest('[data-i]');sel=+el.dataset.i;render();return}
- if(t.dataset.ack){A.forEach(function(a){if(a.id==+t.dataset.ack)a.ack=true});render()}
- if(t.dataset.sel){sel=+t.dataset.sel;render()}
- if(t.dataset.f){flt=t.dataset.f;[].forEach.call($('fl').children,function(b){b.className=b.dataset.f==flt?'on':''});render()}
- if(t.dataset.e){var w=W[sel],k=t.dataset.e;
-  if(k=='reset')return init();
-  if(k=='off'){w.worn=false}if(k=='heat'){w.heat=14;w.tg=38.8}if(k=='fall'){w.fall=7}
-  if(k=='pit'){var p=pt(zid('Z4'));w.tx=w.x=p.x;w.ty=w.y=p.y}
-  sync(w);render()}});
-$('ackAll').onclick=function(){A.forEach(function(a){a.ack=true});toast('تمت معالجة جميع التنبيهات');render()};
-$('m1').onclick=function(){if(mAl)mAl.ack=true;closeM();toast('تم إبلاغ فريق المساعدة وإرسال الموقع');render()};
-$('m2').onclick=function(){toast('جارِ الاتصال بالعامل…')};
-$('m3').onclick=function(){if(mAl){mAl.ack=true;var w=W.filter(function(x){return x.id==mAl.w})[0];w.fall=0}closeM();render()};
-setInterval(function(){$('ck').textContent=ft(new Date())},1000);
-init();
-if(DATA_URL){
- $('dm').style.display='none';$('cn').textContent='جارِ الاتصال…';
- setInterval(function(){fetch(DATA_URL).then(function(r){return r.json()}).then(function(arr){
-  $('cn').textContent='متصل';
-  arr.forEach(function(d,i){var w=W[i];if(!w){w={id:'T-0'+(i+1),x:0,y:0,tx:0,ty:0,fl:{},heat:0,fall:0,tg:36.9};W.push(w)}
-   w.name=d.name||w.name||('عامل '+(i+1));w.worn=!!d.worn;w.t=+d.temp;w.fall=d.fall?1:0;w.on=true;if(d.x!=null){w.x=d.x;w.y=d.y}});
-  W.forEach(sync);render()}).catch(function(){$('cn').textContent='غير متصل';W.forEach(function(w){w.on=false;sync(w)});render()})},2000)
-}else{setInterval(tick,1500)}
-</script>
-</body>
-</html>
+ $("#total").textContent=workers.length;$("#helmetCount").textContent=workers.filter(w=>w.helmet).length;
+ $("#restrictedCount").textContent=workers.filter(w=>w.zone==="R").length;
+ $("#alertCount").textContent=workers.filter(isAlert).length;
+ const q=$("#search").value.trim().toLowerCase();
+ const list=workers.filter(w=>(filter==="all"||isAlert(w))&&(!q||w.name.toLowerCase().includes(q)||w.id.toLowerCase().includes(q)));
+ $("#workerCount").textContent=list.length+" عامل";
+ $("#workers").innerHTML=list.map(w=>`<li class="worker ${selected===w.id?"selected":""}" data-id="${w.id}"><div class="avatar">${w.name[0]}</div><div class="winfo"><div class="wname">${w.name}</div><div class="wsub">${w.id} · ${zoneName[w.zone]}</div></div><span class="status ${status(w)==="danger"?"danger":status(w)==="warn"?"warn":""}">${status(w)==="danger"?"خطر":status(w)==="warn"?"تحذير":"طبيعي"}</span></li>`).join("");
+ $("#pins").innerHTML=workers.map(w=>`<g class="pin ${selected===w.id?"selected":""}" data-id="${w.id}" transform="translate(${w.x} ${w.y})"><circle r="12" fill="${status(w)==="danger"?"#e36b5d":status(w)==="warn"?"#e8b23a":"#83b58a"}"/><text text-anchor="middle" y="3.5">${w.id.slice(-3)}</text></g>`).join("");
+ const w=workers.find(x=>x.id===selected)||workers[0];$("#helmetId").textContent=w.id;
+ $("#details").innerHTML=`<div class="dtop"><div><h3>${w.name}</h3><p>${w.role} · ${zoneName[w.zone]}</p></div><span class="status ${status(w)==="danger"?"danger":status(w)==="warn"?"warn":""}">${status(w)==="danger"?"خطر":status(w)==="warn"?"تحذير":"طبيعي"}</span></div>
+ <div class="metrics"><div class="metric"><label>درجة حرارة العامل</label><strong>${w.temp.toFixed(1)}<small> °C</small></strong></div><div class="metric"><label>ارتداء الخوذة</label><strong style="font:600 17px 'IBM Plex Sans Arabic';color:${w.helmet?"var(--green)":"var(--red)"}">${w.helmet?"مرتدي":"غير مرتدي"}</strong></div></div>
+ <div class="statebox"><div class="state-row"><span>موقع العامل</span><b>${zoneName[w.zone]}</b></div><div class="state-row"><span>الحركة</span><b>${w.moving?"يتحرك":"ثابت"}</b></div><div class="state-row"><span>السقوط / الصدمة</span><b style="color:${w.event==="fall"?"var(--red)":"var(--green)"}">${w.event==="fall"?"تم رصد حالة":"لا توجد حالة مرصودة"}</b></div><div class="state-row"><span>المنطقة المحظورة</span><b style="color:${w.zone==="R"?"var(--red)":"var(--green)"}">${w.zone==="R"?"داخل المنطقة":"خارج المنطقة"}</b></div></div>
+ <div class="actions"><button class="btn primary" id="simulateFall">محاكاة رصد سقوط</button><button class="btn" id="clearEvent">إعادة ضبط الحالة</button></div>`;
+ $("#alerts").innerHTML=alerts.map(a=>`<li class="alert"><strong>${a.title}</strong><p>${a.text}</p><time>${a.wid}</time></li>`).join("")||'<li class="alert">لا توجد تنبيهات حالية</li>';
+ $("#systemState").innerHTML=`<div class="state-row"><span>حساس ارتداء الخوذة</span><b>متابعة</b></div><div class="state-row"><span>حساس الحرارة</span><b>متابعة</b></div><div class="state-row"><span>حساس الحركة والسقوط</span><b>متابعة</b></div><div class="state-row"><span>وحدة تحديد الموقع</span><b>متابعة</b></div><div class="state-row"><span>تنبيه صوتي واهتزازي</span><b>ضمن وظائف الخوذة</b></div>`;
+}
+$("#workers").addEventListener("click",e=>{const el=e.target.closest("[data-id]");if(el){selected=el.dataset.id;render()}});
+$("#pins").addEventListener("click",e=>{const el=e.target.closest("[data-id]");if(el){selected=el.dataset.id;render()}});
+$("#search").addEventListener("input",render);
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));render()}));
+$("#details").addEventListener("click",e=>{const w=workers.find(x=>x.id===selected);if(e.target.id==="simulateFall"){w.event="fall";alerts.unshift({id:Date.now(),wid:w.id,title:"رصد سقوط أو صدمة",text:`تم تسجيل حدث محتمل للعامل ${w.name}.`});render()}if(e.target.id==="clearEvent"){w.event="";render()}});
+$("#pause").addEventListener("click",()=>{paused=!paused;$("#pause").textContent=paused?"استئناف التحديث":"إيقاف التحديث"});
+function tick(){if(paused)return;workers.forEach(w=>{if(w.moving&&Math.random()<.3){w.x+=Math.random()*10-5;w.y+=Math.random()*8-4;w.x=Math.max(35,Math.min(680,w.x));w.y=Math.max(55,Math.min(365,w.y))}});render()}
+setInterval(tick,2500);setInterval(()=>$("#clock").textContent=new Date().toLocaleTimeString("en-GB"),1000);render();
+</script></body></html>
